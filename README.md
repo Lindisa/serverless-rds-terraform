@@ -21,3 +21,4 @@ Obtain Cognito JWT token, then:
 
 curl -H "Authorization: Bearer <TOKEN>" https://<api-url>/users
 # serverless-rds-terraform
+# serverless-rds-terraform
