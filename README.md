@@ -1,24 +1,37 @@
-# Production Serverless API with RDS PostgreSQL
+# Serverless RDS Connectivity using AWS Lambda & Terraform
 
 ## Architecture
 
-- API Gateway (HTTP API)
-- Lambda (inside VPC)
-- RDS PostgreSQL (private subnet)
-- Cognito JWT authentication
-- Secrets Manager for DB credentials
-- Remote Terraform state (S3 + DynamoDB)
+![Architecture](docs/serverless_rds_architecture.png)
 
-## Deploy
+## Overview
+This project demonstrates how to securely connect an AWS Lambda function to a private RDS PostgreSQL instance within a VPC using Terraform.
 
-cd terraform
-terraform init
-terraform apply -var-file=environments/dev.tfvars
+### Components
+- API Gateway
+- AWS Lambda (Python 3.11)
+- Lambda Layer (psycopg2)
+- Amazon RDS (PostgreSQL)
+- VPC (Private Subnets)
+- Security Groups
+- IAM Roles
+- CloudWatch Logs
 
-## Test
+## Request Flow
+Client → API Gateway → Lambda (Private Subnet) → RDS (Private)
 
-Obtain Cognito JWT token, then:
+The Lambda function executes a test SQL query (`SELECT version();`) and returns the database engine version.
 
-curl -H "Authorization: Bearer <TOKEN>" https://<api-url>/users
-# serverless-rds-terraform
-# serverless-rds-terraform
+## Challenges Encountered
+- Lambda package size exceeded 250MB limit due to native PostgreSQL dependencies
+- Lambda timed out when attempting DB connection inside VPC
+- Security Group egress restricted outbound TCP traffic
+- Terraform state drift during SG rule modification
+
+## Solutions Implemented
+- Used Lambda Layer to separate native psycopg2 dependencies
+- Updated Lambda SG to allow outbound traffic on required ports
+- Imported existing SG rules into Terraform state
+
+## Outcome
+Lambda successfully connects to a private RDS instance and returns PostgreSQL engine details via API Gateway without exposing the database publicly.
