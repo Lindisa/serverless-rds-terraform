@@ -1,0 +1,30 @@
+serverless-rds-terraform/
+│
+├── README.md
+├── architecture-diagram.png
+│
+├── terraform/
+│   ├── backend.tf
+│   ├── providers.tf
+│   ├── versions.tf
+│   ├── main.tf
+│   ├── variables.tf
+│   ├── outputs.tf
+│   │
+│   ├── environments/
+│   │   ├── dev.tfvars
+│   │   └── prod.tfvars
+│   │
+│   └── modules/
+│       ├── vpc/
+│       ├── rds/
+│       ├── lambda/
+│       ├── api-gateway/
+│       ├── cognito/
+│       ├── secrets-manager/
+│       └── iam/
+│
+└── lambda/
+    ├── app.py
+    ├── requirements.txt
+    └── Dockerfile (for packaging psycopg2)
