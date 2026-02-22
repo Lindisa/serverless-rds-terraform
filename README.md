@@ -20,3 +20,4 @@ terraform apply -var-file=environments/dev.tfvars
 Obtain Cognito JWT token, then:
 
 curl -H "Authorization: Bearer <TOKEN>" https://<api-url>/users
+# serverless-rds-terraform
